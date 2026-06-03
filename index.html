@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Simulador de Economía Familiar</title>
+  <link rel="stylesheet" href="css/estilos.css" />
+</head>
+<body>
+
+  <!-- ========== NAVEGACIÓN ========== -->
+  <header class="header">
+    <nav class="navbar" id="navbar">
+      <div class="nav-brand">
+        <span class="nav-logo">💰</span>
+        <span class="nav-title">EcoFamiliar</span>
+      </div>
+      <button class="nav-toggle" id="navToggle" aria-label="Menú">
+        <span></span><span></span><span></span>
+      </button>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#inicio">Inicio</a></li>
+        <li><a href="#contexto">Contexto</a></li>
+        <li><a href="#simulador-precios" class="nav-sim">Sim. Precios</a></li>
+        <li><a href="#simulador-compras" class="nav-sim">Sim. Compras</a></li>
+        <li><a href="#casos">Casos</a></li>
+        <li><a href="#conclusiones">Conclusiones</a></li>
+        <li><a href="#creditos">Créditos</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- ========== 1. INICIO / HERO ========== -->
+    <section id="inicio" class="hero">
+      <div class="hero-bg"></div>
+      <div class="container hero-content">
+        
+        <h1 class="hero-title">Simulador Web de<br><span class="highlight">Economía Familiar</span></h1>
+        <p class="hero-subtitle">Precios de Alimentos y Compras Familiares</p>
+        <p class="hero-desc">
+          Comprende cómo el incremento de precios impacta tu presupuesto familiar
+          y verifica si tu dinero alcanza para los productos básicos del hogar.
+        </p>
+        <div class="hero-btns">
+          <a href="#simulador-precios" class="btn btn-primary">🧮 Simular Precios</a>
+          <a href="#simulador-compras" class="btn btn-secondary">🛒 Simular Compras</a>
+        </div>
+        <div class="hero-stats">
+          <div class="stat"><span class="stat-num">2</span><span class="stat-label">Simuladores</span></div>
+          <div class="stat"><span class="stat-num">4</span><span class="stat-label">Casos de Estudio</span></div>
+          <div class="stat"><span class="stat-num">100%</span><span class="stat-label">Gratuito</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== 2. CONTEXTO ========== -->
+    <section id="contexto" class="section section-alt">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">📊 Contexto</span>
+          <h2>¿Por qué es importante este simulador?</h2>
+        </div>
+        <div class="context-grid">
+          <div class="context-card">
+            <div class="context-icon">📈</div>
+            <p>
+              El incremento sostenido de los precios de alimentos básicos representa uno de los mayores
+              desafíos para las familias de ingresos medios y bajos. Cuando el precio del arroz, aceite
+              o azúcar sube un 30%, el impacto no se limita a esa semana: se acumula mes tras mes,
+              erosionando silenciosamente el poder adquisitivo del hogar. Muchas familias no visualizan
+              este efecto hasta que su presupuesto queda en déficit.
+            </p>
+          </div>
+          <div class="context-card">
+            <div class="context-icon">🏠</div>
+            <p>
+              Este simulador nace como herramienta educativa para que cualquier persona pueda calcular,
+              en tiempo real, cuánto más está gastando hoy frente a meses anteriores y si su presupuesto
+              familiar cubre las compras del mes. Comprender la matemática detrás de la inflación permite
+              tomar decisiones más inteligentes: reorganizar el gasto, priorizar productos y planificar
+              con anticipación para proteger la economía del hogar.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== 3. SIMULADOR DE PRECIOS ========== -->
+    <section id="simulador-precios" class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">🧮 Escenario B</span>
+          <h2>Simulador de Precios de Alimentos</h2>
+          <p class="section-desc">Calcula cuánto ha subido el precio de un producto y cómo afecta tu gasto semanal y mensual.</p>
+        </div>
+
+        <div class="sim-layout">
+          <!-- Formulario -->
+          <div class="form-card">
+            <h3 class="form-title">📝 Ingresa los datos del producto</h3>
+            <form id="formPrecios" novalidate>
+
+              <div class="form-group">
+                <label for="producto">Nombre del Producto</label>
+                <input type="text" id="producto" placeholder="Ej: Arroz, Aceite, Azúcar..." />
+                <span class="error-msg" id="err-producto"></span>
+              </div>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="precioAnterior">Precio Anterior (Bs)</label>
+                  <input type="number" id="precioAnterior" placeholder="Ej: 8" min="0" step="0.01" />
+                  <span class="error-msg" id="err-precioAnterior"></span>
+                </div>
+                <div class="form-group">
+                  <label for="precioActual">Precio Actual (Bs)</label>
+                  <input type="number" id="precioActual" placeholder="Ej: 11" min="0" step="0.01" />
+                  <span class="error-msg" id="err-precioActual"></span>
+                </div>
+              </div>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="cantidadSemanal">Cantidad Consumida/Semana</label>
+                  <input type="number" id="cantidadSemanal" placeholder="Ej: 10" min="1" step="1" />
+                  <span class="error-msg" id="err-cantidadSemanal"></span>
+                </div>
+                <div class="form-group">
+                  <label for="numSemanas">Número de Semanas</label>
+                  <input type="number" id="numSemanas" placeholder="Ej: 4" min="1" step="1" />
+                  <span class="error-msg" id="err-numSemanas"></span>
+                </div>
+              </div>
+
+              <div class="form-actions">
+                <button type="button" class="btn btn-primary" id="btnCalcularPrecios">🧮 Calcular</button>
+                <button type="button" class="btn btn-outline" id="btnLimpiarPrecios">🧹 Limpiar</button>
+              </div>
+            </form>
+          </div>
+
+          <!-- Resultados -->
+          <div id="resultadosPrecios" class="results-area" style="display:none;">
+            <h3 class="results-title">📊 Resultados del Análisis</h3>
+            <div class="results-grid" id="tarjetasPrecios"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== 4. SIMULADOR DE COMPRAS ========== -->
+    <section id="simulador-compras" class="section section-alt">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">🛒 Escenario D</span>
+          <h2>Simulador de Compras Familiares</h2>
+          <p class="section-desc">Ingresa tu presupuesto y los productos que necesitas para saber si tu dinero alcanza.</p>
+        </div>
+
+        <div class="sim-layout">
+          <!-- Formulario -->
+          <div class="form-card">
+            <h3 class="form-title">📝 Ingresa los datos de compra</h3>
+            <form id="formCompras" novalidate>
+
+              <div class="form-group form-group--highlight">
+                <label for="presupuesto">💵 Presupuesto Familiar (Bs)</label>
+                <input type="number" id="presupuesto" placeholder="Ej: 500" min="1" step="0.01" />
+                <span class="error-msg" id="err-presupuesto"></span>
+              </div>
+
+              <!-- Producto 1 -->
+              <div class="producto-block">
+                <div class="producto-header"><span class="producto-num">1</span> Producto 1</div>
+                <div class="form-row">
+                  <div class="form-group">
+                    <label for="prod1nombre">Nombre</label>
+                    <input type="text" id="prod1nombre" placeholder="Ej: Arroz" />
+                    <span class="error-msg" id="err-prod1nombre"></span>
+                  </div>
+                  <div class="form-group">
+                    <label for="prod1precio">Precio (Bs)</label>
+                    <input type="number" id="prod1precio" placeholder="Ej: 120" min="0" step="0.01" />
+                    <span class="error-msg" id="err-prod1precio"></span>
+                  </div>
+                  <div class="form-group">
+                    <label for="prod1cantidad">Cantidad</label>
+                    <input type="number" id="prod1cantidad" placeholder="Ej: 1" min="1" step="1" />
+                    <span class="error-msg" id="err-prod1cantidad"></span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Producto 2 -->
+              <div class="producto-block">
+                <div class="producto-header"><span class="producto-num">2</span> Producto 2</div>
+                <div class="form-row">
+                  <div class="form-group">
+                    <label for="prod2nombre">Nombre</label>
+                    <input type="text" id="prod2nombre" placeholder="Ej: Aceite" />
+                    <span class="error-msg" id="err-prod2nombre"></span>
+                  </div>
+                  <div class="form-group">
+                    <label for="prod2precio">Precio (Bs)</label>
+                    <input type="number" id="prod2precio" placeholder="Ej: 180" min="0" step="0.01" />
+                    <span class="error-msg" id="err-prod2precio"></span>
+                  </div>
+                  <div class="form-group">
+                    <label for="prod2cantidad">Cantidad</label>
+                    <input type="number" id="prod2cantidad" placeholder="Ej: 1" min="1" step="1" />
+                    <span class="error-msg" id="err-prod2cantidad"></span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Producto 3 -->
+              <div class="producto-block">
+                <div class="producto-header"><span class="producto-num">3</span> Producto 3</div>
+                <div class="form-row">
+                  <div class="form-group">
+                    <label for="prod3nombre">Nombre</label>
+                    <input type="text" id="prod3nombre" placeholder="Ej: Azúcar" />
+                    <span class="error-msg" id="err-prod3nombre"></span>
+                  </div>
+                  <div class="form-group">
+                    <label for="prod3precio">Precio (Bs)</label>
+                    <input type="number" id="prod3precio" placeholder="Ej: 100" min="0" step="0.01" />
+                    <span class="error-msg" id="err-prod3precio"></span>
+                  </div>
+                  <div class="form-group">
+                    <label for="prod3cantidad">Cantidad</label>
+                    <input type="number" id="prod3cantidad" placeholder="Ej: 1" min="1" step="1" />
+                    <span class="error-msg" id="err-prod3cantidad"></span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="form-actions">
+                <button type="button" class="btn btn-primary" id="btnCalcularCompras">🛒 Calcular Compra</button>
+                <button type="button" class="btn btn-outline" id="btnLimpiarCompras">🧹 Limpiar</button>
+              </div>
+            </form>
+          </div>
+
+          <!-- Resultados -->
+          <div id="resultadosCompras" class="results-area" style="display:none;">
+            <h3 class="results-title">📊 Resumen de Compra</h3>
+            <div class="results-grid" id="tarjetasCompras"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== 6. CASOS DE ESTUDIO ========== -->
+    <section id="casos" class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">📚 Práctica</span>
+          <h2>Casos de estudio para probar</h2>
+          <p class="section-desc">Usa estos datos reales para verificar que el simulador funciona correctamente.</p>
+        </div>
+
+        <div class="casos-grid">
+
+          <!-- CASO 1 -->
+          <article class="caso-card">
+            <div class="caso-header caso-header--precios">
+              <span class="caso-badge">Caso 1</span>
+              <span class="caso-type">🧮 Simulador de Precios</span>
+            </div>
+            <div class="caso-body">
+              <table class="caso-tabla">
+                <tr><th>Producto</th><td>Arroz</td></tr>
+                <tr><th>Precio anterior</th><td>8 Bs</td></tr>
+                <tr><th>Precio actual</th><td>11 Bs</td></tr>
+                <tr><th>Cantidad/semana</th><td>10 unidades</td></tr>
+                <tr><th>Semanas</th><td>4</td></tr>
+              </table>
+              <div class="caso-resultado">
+                <strong>Resultado esperado:</strong> Calcular el aumento de precio y la diferencia de gasto mensual.
+              </div>
+              <button class="btn btn-sm btn-case" onclick="cargarCaso1()">▶ Cargar en Simulador</button>
+            </div>
+          </article>
+
+          <!-- CASO 2 -->
+          <article class="caso-card">
+            <div class="caso-header caso-header--precios">
+              <span class="caso-badge">Caso 2</span>
+              <span class="caso-type">🧮 Simulador de Precios</span>
+            </div>
+            <div class="caso-body">
+              <table class="caso-tabla">
+                <tr><th>Producto</th><td>Aceite</td></tr>
+                <tr><th>Precio anterior</th><td>12 Bs</td></tr>
+                <tr><th>Precio actual</th><td>18 Bs</td></tr>
+                <tr><th>Cantidad/semana</th><td>4 unidades</td></tr>
+                <tr><th>Semanas</th><td>4</td></tr>
+              </table>
+              <div class="caso-resultado">
+                <strong>Resultado esperado:</strong> Mostrar un incremento significativo del 50%.
+              </div>
+              <button class="btn btn-sm btn-case" onclick="cargarCaso2()">▶ Cargar en Simulador</button>
+            </div>
+          </article>
+
+          <!-- CASO 3 -->
+          <article class="caso-card">
+            <div class="caso-header caso-header--compras">
+              <span class="caso-badge">Caso 3</span>
+              <span class="caso-type">🛒 Compras Familiares</span>
+            </div>
+            <div class="caso-body">
+              <table class="caso-tabla">
+                <tr><th>Presupuesto</th><td>500 Bs</td></tr>
+                <tr><th>Arroz</th><td>120 Bs × 1</td></tr>
+                <tr><th>Aceite</th><td>180 Bs × 1</td></tr>
+                <tr><th>Azúcar</th><td>100 Bs × 1</td></tr>
+              </table>
+              <div class="caso-resultado caso-resultado--ok">
+                <strong>Resultado esperado:</strong> El presupuesto alcanza. Saldo restante: 100 Bs.
+              </div>
+              <button class="btn btn-sm btn-case" onclick="cargarCaso3()">▶ Cargar en Simulador</button>
+            </div>
+          </article>
+
+          <!-- CASO 4 -->
+          <article class="caso-card">
+            <div class="caso-header caso-header--compras">
+              <span class="caso-badge">Caso 4</span>
+              <span class="caso-type">🛒 Compras Familiares</span>
+            </div>
+            <div class="caso-body">
+              <table class="caso-tabla">
+                <tr><th>Presupuesto</th><td>500 Bs</td></tr>
+                <tr><th>Arroz</th><td>200 Bs × 1</td></tr>
+                <tr><th>Aceite</th><td>180 Bs × 1</td></tr>
+                <tr><th>Azúcar</th><td>200 Bs × 1</td></tr>
+              </table>
+              <div class="caso-resultado caso-resultado--err">
+                <strong>Resultado esperado:</strong> El presupuesto NO alcanza. Faltan 80 Bs.
+              </div>
+              <button class="btn btn-sm btn-case" onclick="cargarCaso4()">▶ Cargar en Simulador</button>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== 7. CONCLUSIONES ========== -->
+    <section id="conclusiones" class="section section-alt">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">💡 Reflexión</span>
+          <h2>Conclusiones</h2>
+        </div>
+        <div class="conclusiones-grid">
+          <div class="conclusion-card">
+            <div class="conclusion-icon">🎓</div>
+            <h3>¿Qué aprendimos?</h3>
+            <p>
+              A través del desarrollo de este proyecto se aprendió a integrar HTML5 semántico, CSS3 responsivo
+              y JavaScript con manipulación del DOM para construir una aplicación web interactiva y funcional
+              sin necesidad de frameworks externos. Se practicó la validación de formularios, el manejo de
+              eventos y la presentación dinámica de resultados.
+            </p>
+          </div>
+          <div class="conclusion-card">
+            <div class="conclusion-icon">📌</div>
+            <h3>Importancia del Simulador</h3>
+            <p>
+              Este simulador es una herramienta poderosa porque traduce conceptos económicos abstractos
+              (inflación, incremento porcentual, déficit) en números concretos y personales. Una familia
+              puede ingresar sus propios datos y ver, en segundos, cuánto más está gastando y si su
+              presupuesto cubre sus necesidades básicas.
+            </p>
+          </div>
+          <div class="conclusion-card">
+            <div class="conclusion-icon">🏡</div>
+            <h3>Utilidad para la Economía Familiar</h3>
+            <p>
+              Comprender la economía del hogar es el primer paso para administrarla mejor. Este simulador
+              permite anticipar el impacto de los aumentos de precios, reorganizar prioridades de gasto
+              y tomar decisiones informadas antes de ir al mercado. La educación financiera aplicada
+              empodera a las familias para proteger su bienestar económico.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== 8. CRÉDITOS ========== -->
+    <section id="creditos" class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">👤 Autoría</span>
+          <h2>Créditos</h2>
+        </div>
+        <div class="creditos-card">
+          <div class="creditos-avatar">👨‍💻</div>
+          <div class="creditos-info">
+            <h3 id="nombreEstudiante">Estudiante de Programación Web I Priscila Quispe Mamani</h3>
+            <p class="creditos-materia">Materia: <strong>Programación Web I</strong></p>
+            <p class="creditos-descripcion">
+              Proyecto Final · Simulador Web de Economía Familiar
+            </p>
+          </div>
+          <div class="creditos-tech">
+            <span class="tech-badge">HTML5</span>
+            <span class="tech-badge">CSS3</span>
+            <span class="tech-badge">JavaScript</span>
+            <span class="tech-badge">DOM API</span>
+          </div>
+        </div>
+
+        <!-- DOM Methods usados -->
+        <div class="dom-methods">
+          <h3>Métodos del DOM utilizados en este proyecto</h3>
+          <div class="dom-grid">
+            <div class="dom-item"><code>document.getElementById()</code><p>Selecciona elementos por su ID único.</p></div>
+            <div class="dom-item"><code>querySelector()</code><p>Selecciona el primer elemento que coincide con un selector CSS.</p></div>
+            <div class="dom-item"><code>addEventListener()</code><p>Registra funciones que se ejecutan ante eventos del usuario.</p></div>
+            <div class="dom-item"><code>innerHTML</code><p>Lee o escribe el contenido HTML dentro de un elemento.</p></div>
+            <div class="dom-item"><code>textContent</code><p>Lee o escribe el texto plano de un elemento sin interpretar HTML.</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ========== FOOTER ========== -->
+  <footer class="footer">
+    <div class="container">
+      <p>💰 Simulador de Economía Familiar · Programación Web I · 2026</p>
+      <p class="footer-sub">Desarrollado con HTML5, CSS3 y JavaScript puro · Sin frameworks</p>
+    </div>
+  </footer>
+
+  <!-- Script principal -->
+  <script src="js/script.js"></script>
+</body>
+</html>
